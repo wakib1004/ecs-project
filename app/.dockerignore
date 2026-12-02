@@ -1,0 +1,15 @@
+Dockerfile
+
+*.md
+
+.git
+.gitignore
+
+frontend/node_modules
+frontend/dist
+
+files
+vikunja 
+vikunja.db
+vikunja.db-shm
+vikunja.db-wal
