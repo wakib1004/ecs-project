@@ -80,7 +80,7 @@ resource "aws_route_table_association" "vikunja-rt-public-subnet-3" {
 }
 
 resource "aws_route53_zone" "main" {
-  name = var.alb-domain
+  name = var.alb-custom-domain
 }
 
 
