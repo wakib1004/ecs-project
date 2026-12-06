@@ -17,28 +17,28 @@ resource "aws_vpc" "main" {
 
 resource "aws_subnet" "public_1" {
   vpc_id     = aws_vpc.main.id
-  cidr_block = var.public-subnet-1-cidr
+  cidr_block = var.public_subnet_1_cidr
 
   tags = {
-    Name = "public-subnet-1"
+    Name = var.public_subnet_1_name
   }
 }
 
 resource "aws_subnet" "public_2" {
   vpc_id     = aws_vpc.main.id
-  cidr_block = var.public-subnet-2-cidr
+  cidr_block = var.public_subnet_2_cidr
 
   tags = {
-    Name = "public-subnet-2"
+    Name = var.public_subnet_2_name
   }
 }
 
 resource "aws_subnet" "public_3" {
   vpc_id     = aws_vpc.main.id
-  cidr_block = var.public-subnet-3-cidr
+  cidr_block = var.public_subnet_3_cidr
 
   tags = {
-    Name = "public-subnet-3"
+    Name = var.public_subnet_3_name
   }
 }
 
@@ -46,7 +46,7 @@ resource "aws_internet_gateway" "main" {
   vpc_id = aws_vpc.main.id
 
   tags = {
-    Name = "vikunja-igw"
+    Name = var.igw_name
   }
 }
 
@@ -54,12 +54,12 @@ resource "aws_route_table" "main" {
   vpc_id = aws_vpc.main.id
 
   route {
-    cidr_block = "0.0.0.0/0"
+    cidr_block = var.route_cidr_block
     gateway_id = aws_internet_gateway.main.id
   }
 
   tags = {
-    Name = var.vikunja-rt-tag
+    Name = var.route_table_name
   }
 }
 
@@ -86,8 +86,3 @@ resource "aws_acm_certificate" "main" {
   domain_name       = var.alb-custom-domain
   validation_method = var.validation-method
 }
-
-
-
-
-

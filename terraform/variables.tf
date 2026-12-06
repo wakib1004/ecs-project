@@ -6,32 +6,52 @@ variable "region" {
 
 variable "vpc_cidr" {
   type = string
-  description = "The CIDR block of vikunja-vpc"
+  description = "The CIDR block of the VPC"
 }
 
-variable "public-subnet-1-cidr" {
+variable "public_subnet_1_cidr" {
   type = string
-  description = "The CIDR block public-subnet-1"
+  description = "The CIDR block of public_subnet_1"
 }
 
-variable "public-subnet-2-cidr" {
+variable "public_subnet_1_name" {
   type = string
-  description = "The CIDR block public-subnet-2"
+  description = "The tag name of public_subnet_1"
 }
 
-variable "public-subnet-3-cidr" {
+variable "public_subnet_2_cidr" {
   type = string
-  description = "The CIDR block public-subnet-3"
+  description = "The CIDR block of public_subnet_2"
 }
 
-variable "vikunja-igw-tag" {
+variable "public_subnet_2_name" {
   type = string
-  description = "The tag name of the Internet Gateway 'vikunja-igw'"
+  description = "The tag name of public_subnet_2"
 }
 
-variable "vikunja-rt-tag" {
+variable "public_subnet_3_cidr" {
   type = string
-  description = "The tag name of the route table 'vikunja-rt'"
+  description = "The CIDR block of public_subnet_3"
+}
+
+variable "public_subnet_3_name" {
+  type = string
+  description = "The tag name of public_subnet_3"
+}
+
+variable "igw_name" {
+  type = string
+  description = "The tag name of the Internet Gateway"
+}
+
+variable "route_cidr_block" {
+  type = string
+  description = "The destination CIDR block for traffic routed through the Internet Gateway"
+}
+
+variable "route_table_name" {
+  type = string
+  description = "The tag name of the route table"
 }
 
 variable "alb-custom-domain" {
