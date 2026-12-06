@@ -33,3 +33,4 @@ variable "vikunja-rt-tag" {
   type = string
   description = "The tag name of the route table 'vikunja-rt'"
 }
+
