@@ -83,6 +83,10 @@ resource "aws_route53_zone" "main" {
   name = var.alb-custom-domain
 }
 
+resource "aws_acm_certificate" "main" {
+  domain_name       = var.alb-custom-domain
+  validation_method = var.validation-method
+}
 
 
 
