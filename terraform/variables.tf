@@ -29,3 +29,8 @@ variable "vikunja-rt-tag" {
   description = "The tag name of the route table 'vikunja-rt'"
 }
 
+variable "vikunja-igw-tag" {
+  type = string
+  description = "The tag name of the Internet Gateway 'vikunja-igw'"
+}
+

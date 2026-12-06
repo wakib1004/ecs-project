@@ -42,6 +42,14 @@ resource "aws_subnet" "public-subnet-3" {
   }
 }
 
+resource "aws_internet_gateway" "vikunja-igw" {
+  vpc_id = aws_vpc.vikunja-vpc.id
+
+  tags = {
+    Name = "vikunja-igw"
+  }
+}
+
 
 
 
