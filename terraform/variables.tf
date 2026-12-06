@@ -8,3 +8,24 @@ variable "vpc_cidr" {
   type = string
   description = "The CIDR block of vikunja-vpc"
 }
+
+variable "public-subnet-1-cidr" {
+  type = string
+  description = "The CIDR block public-subnet-1"
+}
+
+variable "public-subnet-2-cidr" {
+  type = string
+  description = "The CIDR block public-subnet-2"
+}
+
+variable "public-subnet-3-cidr" {
+  type = string
+  description = "The CIDR block public-subnet-3"
+}
+
+variable "vikunja-rt-tag" {
+  type = string
+  description = "The tag name of the route table 'vikunja-rt'"
+}
+

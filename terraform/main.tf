@@ -12,8 +12,37 @@ provider "aws" {
 }
 
 resource "aws_vpc" "vikunja-vpc" {
-  cidr_block = "10.0.0.0/22"
+  cidr_block = var.vpc_cidr
 }
+
+resource "aws_subnet" "public-subnet-1" {
+  vpc_id     = aws_vpc.vikunja-vpc.id
+  cidr_block = var.public-subnet-1-cidr
+
+  tags = {
+    Name = "public-subnet-1"
+  }
+}
+
+resource "aws_subnet" "public-subnet-2" {
+  vpc_id     = aws_vpc.vikunja-vpc.id
+  cidr_block = var.public-subnet-2-cidr
+
+  tags = {
+    Name = "public-subnet-2"
+  }
+}
+
+resource "aws_subnet" "public-subnet-3" {
+  vpc_id     = aws_vpc.vikunja-vpc.id
+  cidr_block = var.public-subnet-3-cidr
+
+  tags = {
+    Name = "public-subnet-3"
+  }
+}
+
+
 
 
 
