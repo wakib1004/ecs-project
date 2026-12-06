@@ -79,9 +79,10 @@ resource "aws_route_table_association" "vikunja-rt-public-subnet-3" {
   route_table_id = aws_route_table.vikunja-rt.id
 }
 
-resource "aws_route53_zone" "hosted-zone" {
-  name = var.vikunja-domain
+resource "aws_route53_zone" "main" {
+  name = var.alb-domain
 }
+
 
 
 

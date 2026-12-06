@@ -34,3 +34,7 @@ variable "vikunja-rt-tag" {
   description = "The tag name of the route table 'vikunja-rt'"
 }
 
+variable "alb-domain" {
+  type = string
+  description = "My domain name pointing to the Application Load Balancer"
+}
