@@ -51,6 +51,18 @@ resource "aws_internet_gateway" "vikunja-igw" {
 }
 
 
+resource "aws_route_table" "vikunja-rt" {
+  vpc_id = aws_vpc.vikunja-vpc.id
+
+  route {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_internet_gateway.vikunja-igw.id
+  }
+
+  tags = {
+    Name = var.vikunja-rt-tag
+  }
+}
 
 
 
