@@ -123,3 +123,13 @@ variable "health_check_path" {
   type = string
   description = "Destination for the health check request"
 }
+
+variable "alb_name" {
+  type        = string
+  description = "Name of the Application Load Balancer."
+}
+
+variable "ssl_policy" {
+  type        = string
+  description = "SSL policy used by the HTTPS listener."
+}
