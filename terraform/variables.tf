@@ -153,3 +153,23 @@ variable "efs_name" {
   type        = string
   description = "Name tag assigned to the EFS filesystem."
 }
+
+variable "efs_files_root_path" {
+  type        = string
+  description = "Root directory for the EFS files access point."
+}
+
+variable "efs_db_root_path" {
+  type        = string
+  description = "Root directory for the EFS database access point."
+}
+
+variable "nonroot_user_gid" {
+  type        = number
+  description = "Group ID for the non-root container user."
+}
+
+variable "nonroot_user_uid" {
+  type        = number
+  description = "User ID for the non-root container user."
+}

@@ -234,3 +234,40 @@ resource "aws_efs_mount_target" "public_3" {
   subnet_id      = aws_subnet.public_3.id
   security_groups = [aws_security_group.efs.id]
 }
+
+resource "aws_efs_access_point" "files" {
+  file_system_id = aws_efs_file_system.main.id
+  root_directory {
+    path = var.efs_files_root_path
+
+    creation_info {
+      owner_gid = var.nonroot_user_gid
+      owner_uid = var.nonroot_user_uid
+      permissions = 700
+    }
+  }
+
+  posix_user {
+    gid = var.nonroot_user_gid
+    uid = var.nonroot_user_uid
+  }
+}
+
+resource "aws_efs_access_point" "db" {
+  file_system_id = aws_efs_file_system.main.id
+
+  root_directory {
+    path = var.efs_db_root_path
+
+    creation_info {
+      owner_gid   = var.nonroot_user_gid
+      owner_uid   = var.nonroot_user_uid
+      permissions = 700
+    }
+  }
+
+  posix_user {
+    gid = var.nonroot_user_gid
+    uid = var.nonroot_user_uid
+  }
+}
