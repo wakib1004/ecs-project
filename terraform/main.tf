@@ -322,3 +322,68 @@ resource "aws_iam_role_policy_attachment" "task_execution" {
   policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
 }
 
+resource "aws_ecs_task_definition" "main" {
+  family = var.task_definition_family
+  cpu = var.task_cpu
+  memory = var.task_memory
+
+  task_role_arn = aws_iam_role.task.arn
+  execution_role_arn = aws_iam_role.task_execution.arn
+
+  volume {
+    name = var.files_volume_name
+
+    efs_volume_configuration {
+      file_system_id = aws_ecr_repository.main.id
+      transit_encryption = "ENABLED"
+      authorization_config {
+        access_point_id = aws_efs_access_point.files.id
+        iam = "ENABLED"
+      }
+    }
+  }
+
+  volume {
+    name = var.db_volume_name
+
+    efs_volume_configuration {
+      file_system_id = aws_ecr_repository.main.id
+      transit_encryption = "ENABLED"
+      authorization_config {
+        access_point_id = aws_efs_access_point.db.id
+        iam = "ENABLED"
+      }
+    }
+  }
+
+  container_definitions = jsonencode([
+    {
+      name      = var.container_name
+      image     = "${local.ecr_repository_url}:${var.image_tag}"
+      essential = true
+      readonly_root_filesystem = true 
+      port_mappings = [
+        {
+          container_port = var.container_name
+          protocol = "tcp"
+        }
+      ]
+      app_protocol = "HTTP"
+
+      mount_points = [
+        {
+           source_volume  = var.files_volume_name 
+           container_path = var.container_files_path
+        },
+        {
+           source_volume  = var.db_volume_name
+           container_path = var.container_database_path
+        }
+      ]
+
+    }
+  ])
+
+}
+
+

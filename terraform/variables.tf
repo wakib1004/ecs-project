@@ -188,3 +188,52 @@ variable "task_execution_role_name" {
   type        = string
   description = "Name of the ECS task execution IAM role."
 }
+
+variable "task_definition_family" {
+  type        = string
+  description = "Family name of the ECS task definition."
+}
+
+variable "task_cpu" {
+  type        = number
+  description = "CPU units allocated to the ECS task."
+}
+
+variable "task_memory" {
+  type        = number
+  description = "Memory in MiB allocated to the ECS task."
+}
+
+variable "files_volume_name" {
+  type        = string
+  description = "Name of the ECS EFS files volume."
+}
+
+variable "db_volume_name" {
+  type        = string
+  description = "Name of the ECS EFS database volume."
+}
+
+variable "container_name" {
+  type        = string
+  description = "Name of the ECS application container."
+}
+
+variable "image_tag" {
+  type        = string
+  description = "Docker image tag used for deployment."
+}
+
+variable "container_files_path" {
+  type        = string
+  description = "Container mount path for application files."
+}
+
+variable "container_database_path" {
+  type        = string
+  description = "Container mount path for the database."
+}
+
+locals {
+  ecr_repository_url = aws_ecr_repository.main.repository_url
+}
