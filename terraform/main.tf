@@ -286,8 +286,8 @@ resource "aws_iam_policy" "main" {
           "elasticfilesystem:ClientWrite"
         ]
         Effect   = "Allow"
-        Resource = "aws_efs_file_system.main.arn"
-      },
+        Resource = aws_efs_file_system.main.arn
+      }, # Fixing
     ]
   })
 }
