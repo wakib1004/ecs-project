@@ -18,6 +18,7 @@ resource "aws_vpc" "main" {
 resource "aws_subnet" "public_1" {
   vpc_id     = aws_vpc.main.id
   cidr_block = var.public_subnet_1_cidr
+  availability_zone = var.public_subnet_1_az
 
   tags = {
     Name = var.public_subnet_1_name
@@ -27,6 +28,7 @@ resource "aws_subnet" "public_1" {
 resource "aws_subnet" "public_2" {
   vpc_id     = aws_vpc.main.id
   cidr_block = var.public_subnet_2_cidr
+  availability_zone = var.public_subnet_2_az
 
   tags = {
     Name = var.public_subnet_2_name
@@ -36,6 +38,7 @@ resource "aws_subnet" "public_2" {
 resource "aws_subnet" "public_3" {
   vpc_id     = aws_vpc.main.id
   cidr_block = var.public_subnet_3_cidr
+  availability_zone = var.public_subnet_3_az
 
   tags = {
     Name = var.public_subnet_3_name
@@ -389,4 +392,3 @@ resource "aws_ecs_task_definition" "main" {
 resource "aws_ecs_cluster" "main" {
   name = var.ecs_cluster_name
 }
-

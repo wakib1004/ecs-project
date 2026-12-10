@@ -14,6 +14,11 @@ variable "public_subnet_1_cidr" {
   description = "The CIDR block of public_subnet_1"
 }
 
+variable "public_subnet_1_az" {
+  type = string
+  description = "The Availability Zone for the subnet public_1"
+}
+
 variable "public_subnet_1_name" {
   type = string
   description = "The tag name of public_subnet_1"
@@ -24,6 +29,11 @@ variable "public_subnet_2_cidr" {
   description = "The CIDR block of public_subnet_2"
 }
 
+variable "public_subnet_2_az" {
+  type = string
+  description = "The Availability Zone for the subnet public_2"
+}
+
 variable "public_subnet_2_name" {
   type = string
   description = "The tag name of public_subnet_2"
@@ -32,6 +42,11 @@ variable "public_subnet_2_name" {
 variable "public_subnet_3_cidr" {
   type = string
   description = "The CIDR block of public_subnet_3"
+}
+
+variable "public_subnet_3_az" {
+  type = string
+  description = "The Availability Zone for the subnet public_3"
 }
 
 variable "public_subnet_3_name" {
