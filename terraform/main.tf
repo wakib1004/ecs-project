@@ -194,3 +194,20 @@ resource "aws_lb_listener" "main" {
     target_group_arn = aws_lb_target_group.main.arn
   }
 }
+
+resource "aws_ecr_repository" "main" {
+  name = var.ecr_repository_name
+}
+
+resource "aws_ecr_registry_scanning_configuration" "main" {
+  scan_type = var.scan_type
+
+  rule {
+    scan_frequency = var.scan_frequency
+    repository_filter {
+      filter      = aws_ecr_repository.main.name
+      filter_type = "WILDCARD"
+    }
+  }
+}
+

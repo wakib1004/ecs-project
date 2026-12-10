@@ -133,3 +133,18 @@ variable "ssl_policy" {
   type        = string
   description = "SSL policy used by the HTTPS listener."
 }
+
+variable "ecr_repository_name" {
+  type        = string
+  description = "Name of the ECR repository."
+}
+
+variable "scan_type" {
+  type        = string
+  description = "ECR registry scanning type."
+}
+
+variable "scan_frequency" {
+  type        = string
+  description = "Frequency of ECR image scanning."
+}
