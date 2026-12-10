@@ -234,6 +234,12 @@ variable "container_database_path" {
   description = "Container mount path for the database."
 }
 
+variable "ecs_cluster_name" {
+  type = string
+  description = "Name of the ECS cluster"
+}
+
 locals {
   ecr_repository_url = aws_ecr_repository.main.repository_url
 }
+

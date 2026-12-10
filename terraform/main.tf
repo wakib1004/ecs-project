@@ -386,4 +386,7 @@ resource "aws_ecs_task_definition" "main" {
 
 }
 
+resource "aws_ecs_cluster" "main" {
+  name = var.ecs_cluster_name
+}
 
