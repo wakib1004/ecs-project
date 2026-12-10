@@ -211,3 +211,26 @@ resource "aws_ecr_registry_scanning_configuration" "main" {
   }
 }
 
+resource "aws_efs_file_system" "main" {
+  tags = {
+    Name = var.efs_name
+  }
+}
+
+resource "aws_efs_mount_target" "public_1" {
+  file_system_id = aws_efs_file_system.main.id
+  subnet_id      = aws_subnet.public_1.id
+  security_groups = [aws_security_group.efs.id]
+}
+
+resource "aws_efs_mount_target" "public_2" {
+  file_system_id = aws_efs_file_system.main.id
+  subnet_id      = aws_subnet.public_2.id
+  security_groups = [aws_security_group.efs.id]
+}
+
+resource "aws_efs_mount_target" "public_3" {
+  file_system_id = aws_efs_file_system.main.id
+  subnet_id      = aws_subnet.public_3.id
+  security_groups = [aws_security_group.efs.id]
+}

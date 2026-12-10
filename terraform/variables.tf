@@ -148,3 +148,8 @@ variable "scan_frequency" {
   type        = string
   description = "Frequency of ECR image scanning."
 }
+
+variable "efs_name" {
+  type        = string
+  description = "Name tag assigned to the EFS filesystem."
+}
