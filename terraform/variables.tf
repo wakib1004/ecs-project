@@ -178,3 +178,8 @@ variable "task_role_policy_name" {
   type        = string
   description = "Name of the ECS task IAM policy."
 }
+
+variable "task_role_name" {
+  type        = string
+  description = "Name of the ECS task IAM role."
+}
