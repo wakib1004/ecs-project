@@ -271,3 +271,20 @@ resource "aws_efs_access_point" "db" {
     uid = var.nonroot_user_uid
   }
 }
+
+resource "aws_iam_policy" "main" {
+  name = var.task_role_policy_name
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = [
+          "elasticfilesystem:ClientMount",
+          "elasticfilesystem:ClientWrite"
+        ]
+        Effect   = "Allow"
+        Resource = "aws_efs_file_system.main.arn"
+      },
+    ]
+  })
+}
