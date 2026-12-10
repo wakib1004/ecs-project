@@ -287,7 +287,7 @@ resource "aws_iam_policy" "main" {
         ]
         Effect   = "Allow"
         Resource = aws_efs_file_system.main.arn
-      }, # Fixing
+      },
     ]
   })
 }
@@ -337,7 +337,7 @@ resource "aws_ecs_task_definition" "main" {
     name = var.files_volume_name
 
     efs_volume_configuration {
-      file_system_id = aws_ecr_repository.main.id
+      file_system_id = aws_efs_file_system.main.id
       transit_encryption = "ENABLED"
       authorization_config {
         access_point_id = aws_efs_access_point.files.id
@@ -350,7 +350,7 @@ resource "aws_ecs_task_definition" "main" {
     name = var.db_volume_name
 
     efs_volume_configuration {
-      file_system_id = aws_ecr_repository.main.id
+      file_system_id = aws_efs_file_system.main.id
       transit_encryption = "ENABLED"
       authorization_config {
         access_point_id = aws_efs_access_point.db.id
