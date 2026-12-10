@@ -311,3 +311,14 @@ resource "aws_iam_role_policy_attachment" "task" {
   role       = aws_iam_role.task.name
   policy_arn = aws_iam_policy.main.arn
 }
+
+resource "aws_iam_role" "task_execution" {
+  name = var.task_execution_role_name
+  assume_role_policy = data.aws_iam_policy_document.ecs_task_trust.json 
+}
+
+resource "aws_iam_role_policy_attachment" "task_execution" {
+  role       = aws_iam_role.task_execution.name
+  policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
+}
+

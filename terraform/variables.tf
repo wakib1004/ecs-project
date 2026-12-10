@@ -183,3 +183,8 @@ variable "task_role_name" {
   type        = string
   description = "Name of the ECS task IAM role."
 }
+
+variable "task_execution_role_name" {
+  type        = string
+  description = "Name of the ECS task execution IAM role."
+}
