@@ -387,28 +387,29 @@ resource "aws_ecs_task_definition" "main" {
     }
   }
 
-  container_definitions = jsonencode([
+    container_definitions = jsonencode([
     {
       name      = var.container_name
       image     = "${local.ecr_repository_url}:${var.image_tag}"
       essential = true
-      readonly_root_filesystem = true 
-      port_mappings = [
+      readonlyRootFilesystem = true 
+      portMappings = [  
         {
-          container_port = var.container_name
+          containerPort = var.container_name 
+          hostPort      = var.container_port 
           protocol = "tcp"
         }
       ]
-      app_protocol = "HTTP"
+      appProtocol = "HTTP"
 
-      mount_points = [
+      mountPoints = [
         {
-           source_volume  = var.files_volume_name 
-           container_path = var.container_files_path
+           sourceVolume  = var.files_volume_name 
+           containerPath = var.container_files_path
         },
         {
-           source_volume  = var.db_volume_name
-           container_path = var.container_database_path
+           sourceVolume  = var.db_volume_name
+           containerPath = var.container_database_path
         }
       ]
 
