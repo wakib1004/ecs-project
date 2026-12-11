@@ -354,6 +354,7 @@ resource "aws_iam_role_policy_attachment" "task_execution" {
 resource "aws_ecs_task_definition" "main" {
   family = var.task_definition_family
   requires_compatibilities = ["FARGATE"]
+  network_mode             = "awsvpc"
   cpu = var.task_cpu
   memory = var.task_memory
 
