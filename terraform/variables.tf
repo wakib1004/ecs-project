@@ -254,6 +254,31 @@ variable "ecs_cluster_name" {
   description = "Name of the ECS cluster"
 }
 
+variable "ecs_service_name" {
+  type = string
+  description = "Name of the ECS service"
+}
+
+variable "launch_type" {
+  type = string
+  description = "Launch type on which to run the service"
+}
+
+variable "platform_version" {
+  type = string
+  description = "Platform version on which to run the service"
+}
+
+variable "desired_count" {
+  type = number
+  description = "Number of instances of the task definition to place and keep running"
+}
+
+variable "enable_execute_command" {
+  type = bool
+  description = "Whether to enable Amazon ECS Exec for the tasks within the service"
+}
+
 locals {
   ecr_repository_url = aws_ecr_repository.main.repository_url
 }

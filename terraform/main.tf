@@ -327,6 +327,7 @@ resource "aws_iam_role_policy_attachment" "task_execution" {
 
 resource "aws_ecs_task_definition" "main" {
   family = var.task_definition_family
+  requires_compatibilities = ["FARGATE"]
   cpu = var.task_cpu
   memory = var.task_memory
 
@@ -391,4 +392,26 @@ resource "aws_ecs_task_definition" "main" {
 
 resource "aws_ecs_cluster" "main" {
   name = var.ecs_cluster_name
+}
+
+resource "aws_ecs_service" "main" {
+  name            = var.ecs_service_name
+  cluster         = aws_ecs_cluster.main.id
+  task_definition = aws_ecs_task_definition.main.arn
+  launch_type = var.launch_type
+  platform_version = var.platform_version
+  desired_count   = var.desired_count
+  enable_execute_command = var.enable_execute_command
+
+  load_balancer {
+    target_group_arn = aws_lb_target_group.main.arn
+    container_name   = var.container_name
+    container_port   = var.container_port
+  }
+
+  network_configuration {
+    subnets = [aws_subnet.public_1.id, aws_subnet.public_2.id, aws_subnet.public_3.id]
+    security_groups = [aws_security_group.ecs_task.id]
+    assign_public_ip = true
+  }
 }
