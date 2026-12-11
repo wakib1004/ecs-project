@@ -88,6 +88,10 @@ resource "aws_route53_zone" "main" {
 resource "aws_acm_certificate" "main" {
   domain_name       = var.alb-custom-domain
   validation_method = var.validation-method
+
+  lifecycle {
+    create_before_destroy = true
+  }
 }
 
 resource "aws_security_group" "alb" {
