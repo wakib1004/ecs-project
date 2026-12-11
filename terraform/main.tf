@@ -415,6 +415,10 @@ resource "aws_ecs_task_definition" "main" {
     }
   ])
 
+  runtime_platform {
+  operating_system_family = "LINUX"
+}
+
 }
 
 resource "aws_ecs_cluster" "main" {
