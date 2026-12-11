@@ -161,9 +161,9 @@ resource "aws_security_group" "efs" {
 resource "aws_vpc_security_group_ingress_rule" "efs_allow_ecs_task" {
   security_group_id            = aws_security_group.efs.id
   referenced_security_group_id = aws_security_group.ecs_task.id
-  from_port                    = 2409
+  from_port                    = 2049
   ip_protocol                  = "tcp"
-  to_port                      = 2409
+  to_port                      = 2049
 }
 
 resource "aws_vpc_security_group_ingress_rule" "ecs_task_allow_alb" {
@@ -185,9 +185,9 @@ resource "aws_vpc_security_group_egress_rule" "ecs_task_allow_https" {
 resource "aws_vpc_security_group_egress_rule" "ecs_task_allow_NFS" {
   security_group_id            = aws_security_group.ecs_task.id
   referenced_security_group_id = aws_security_group.efs.id
-  from_port                    = 2409
+  from_port                    = 2049
   ip_protocol                  = "tcp"
-  to_port                      = 2409
+  to_port                      = 2049
 }
 
 resource "aws_lb_target_group" "main" {
