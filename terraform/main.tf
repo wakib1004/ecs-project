@@ -395,7 +395,7 @@ resource "aws_ecs_task_definition" "main" {
       readonlyRootFilesystem = true 
       portMappings = [  
         {
-          containerPort = var.container_name 
+          containerPort = var.container_port
           hostPort      = var.container_port 
           protocol = "tcp"
         }
