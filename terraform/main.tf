@@ -13,6 +13,7 @@ provider "aws" {
 
 resource "aws_vpc" "main" {
   cidr_block = var.vpc_cidr
+  enable_dns_hostnames = var.enable_dns_hostnames
 }
 
 resource "aws_subnet" "public_1" {
@@ -400,7 +401,7 @@ resource "aws_ecs_task_definition" "main" {
           protocol = "tcp"
         }
       ]
-      appProtocol = "HTTP"
+      appProtocol = "HTTP" 
 
       mountPoints = [
         {

@@ -9,6 +9,10 @@ variable "vpc_cidr" {
   description = "The CIDR block of the VPC"
 }
 
+variable "enable_dns_hostnames" {
+  type = bool
+  description = "Whether to enable DNS hostnames in the VPC"
+}
 variable "public_subnet_1_cidr" {
   type = string
   description = "The CIDR block of public_subnet_1"
