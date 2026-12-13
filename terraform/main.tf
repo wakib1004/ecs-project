@@ -225,6 +225,18 @@ resource "aws_lb_listener" "main" {
   }
 }
 
+resource "aws_route53_record" "alb_alias" {
+  zone_id = aws_route53_zone.main.zone_id
+  name    = var.alb_alias
+  type    = "A"
+
+  alias {
+    name                   = aws_lb.main.dns_name
+    zone_id                = aws_lb.main.zone_id
+    evaluate_target_health = true
+  }
+}
+
 resource "aws_ecr_repository" "main" {
   name = var.ecr_repository_name
 }
