@@ -149,6 +149,11 @@ variable "ssl_policy" {
   description = "SSL policy used by the HTTPS listener."
 }
 
+variable "evaluate_target_health" {
+  type = bool
+  description = "Wether Route 53 should determine whether to respond to DNS queries using this resource record set by checking the health of the resource record set."
+}
+
 variable "ecr_repository_name" {
   type        = string
   description = "Name of the ECR repository."
