@@ -16,33 +16,33 @@ resource "aws_vpc" "main" {
   enable_dns_hostnames = true
 }
 
-resource "aws_subnet" "public_1" {
+resource "aws_subnet" "private_1" {
   vpc_id     = aws_vpc.main.id
-  cidr_block = var.public_subnet_1_cidr
-  availability_zone = var.public_subnet_1_az
+  cidr_block = var.subnet_private_1_cidr
+  availability_zone = var.subnet_private_1_az
 
   tags = {
-    Name = var.public_subnet_1_name
+    Name = var.subnet_private_1_name
   }
 }
 
-resource "aws_subnet" "public_2" {
+resource "aws_subnet" "private_2" {
   vpc_id     = aws_vpc.main.id
-  cidr_block = var.public_subnet_2_cidr
-  availability_zone = var.public_subnet_2_az
+  cidr_block = var.subnet_private_2_cidr
+  availability_zone = var.subnet_private_2_az
 
   tags = {
-    Name = var.public_subnet_2_name
+    Name = var.subnet_private_2_name
   }
 }
 
-resource "aws_subnet" "public_3" {
+resource "aws_subnet" "private_3" {
   vpc_id     = aws_vpc.main.id
-  cidr_block = var.public_subnet_3_cidr
-  availability_zone = var.public_subnet_3_az
+  cidr_block = var.subnet_private_3_cidr
+  availability_zone = var.subnet_private_3_az
 
   tags = {
-    Name = var.public_subnet_3_name
+    Name = var.subnet_private_3_name
   }
 }
 
@@ -67,18 +67,18 @@ resource "aws_route_table" "main" {
   }
 }
 
-resource "aws_route_table_association" "public_subnet_1" {
-  subnet_id      = aws_subnet.public_1.id
+resource "aws_route_table_association" "private_subnet_1" {
+  subnet_id      = aws_subnet.private_1.id
   route_table_id = aws_route_table.main.id
 }
 
-resource "aws_route_table_association" "public_subnet_2" {
-  subnet_id      = aws_subnet.public_2.id
+resource "aws_route_table_association" "private_subnet_2" {
+  subnet_id      = aws_subnet.private_2.id
   route_table_id = aws_route_table.main.id
 }
 
-resource "aws_route_table_association" "public_subnet_3" {
-  subnet_id      = aws_subnet.public_3.id
+resource "aws_route_table_association" "private_subnet_3" {
+  subnet_id      = aws_subnet.private_3.id
   route_table_id = aws_route_table.main.id
 }
 
@@ -209,7 +209,7 @@ resource "aws_lb" "main" {
   internal           = false
   load_balancer_type = "application"
   security_groups    = [aws_security_group.alb.id]
-  subnets            = [aws_subnet.public_1.id, aws_subnet.public_2.id, aws_subnet.public_3.id]
+  subnets            = [aws_subnet.private_1.id, aws_subnet.private_2.id, aws_subnet.private_3.id]
 }
 
 resource "aws_lb_listener" "main" {
@@ -259,21 +259,21 @@ resource "aws_efs_file_system" "main" {
   }
 }
 
-resource "aws_efs_mount_target" "public_1" {
-  file_system_id = aws_efs_file_system.main.id
-  subnet_id      = aws_subnet.public_1.id
+resource "aws_efs_mount_target" "private_1" {
+  file_system_id  = aws_efs_file_system.main.id
+  subnet_id       = aws_subnet.private_1.id
   security_groups = [aws_security_group.efs.id]
 }
 
-resource "aws_efs_mount_target" "public_2" {
-  file_system_id = aws_efs_file_system.main.id
-  subnet_id      = aws_subnet.public_2.id
+resource "aws_efs_mount_target" "private_2" {
+  file_system_id  = aws_efs_file_system.main.id
+  subnet_id       = aws_subnet.private_2.id
   security_groups = [aws_security_group.efs.id]
 }
 
-resource "aws_efs_mount_target" "public_3" {
-  file_system_id = aws_efs_file_system.main.id
-  subnet_id      = aws_subnet.public_3.id
+resource "aws_efs_mount_target" "private_3" {
+  file_system_id  = aws_efs_file_system.main.id
+  subnet_id       = aws_subnet.private_3.id
   security_groups = [aws_security_group.efs.id]
 }
 
@@ -455,7 +455,7 @@ resource "aws_ecs_service" "main" {
   }
 
   network_configuration {
-    subnets = [aws_subnet.public_1.id, aws_subnet.public_2.id, aws_subnet.public_3.id]
+    subnets = [aws_subnet.private_1.id, aws_subnet.private_2.id, aws_subnet.private_3.id]
     security_groups = [aws_security_group.ecs_task.id]
     assign_public_ip = true
   }

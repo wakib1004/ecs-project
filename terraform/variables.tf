@@ -9,54 +9,58 @@ variable "vpc_cidr" {
   description = "The CIDR block of the VPC"
 }
 
-variable "public_subnet_1_cidr" {
-  type = string
-  description = "The CIDR block of public_subnet_1"
+variable "subnet_private_1_cidr" {
+  type        = string
+  description = "The CIDR block of private_subnet_1"
 }
 
-variable "public_subnet_1_az" {
-  type = string
-  description = "The Availability Zone for the subnet public_1"
+variable "subnet_private_1_az" {
+  type        = string
+  description = "The Availability Zone for the subnet private_1"
 }
 
-variable "public_subnet_1_name" {
-  type = string
-  description = "The tag name of public_subnet_1"
+variable "subnet_private_1_name" {
+  type        = string
+  description = "The tag name of private_subnet_1"
 }
 
-variable "public_subnet_2_cidr" {
-  type = string
-  description = "The CIDR block of public_subnet_2"
+variable "subnet_private_2_cidr" {
+  type        = string
+  description = "The CIDR block of private_subnet_2"
 }
 
-variable "public_subnet_2_az" {
-  type = string
-  description = "The Availability Zone for the subnet public_2"
+variable "subnet_private_2_az" {
+  type        = string
+  description = "The Availability Zone for the subnet private_2"
 }
 
-variable "public_subnet_2_name" {
-  type = string
-  description = "The tag name of public_subnet_2"
+variable "subnet_private_2_name" {
+  type        = string
+  description = "The tag name of private_subnet_2"
 }
 
-variable "public_subnet_3_cidr" {
-  type = string
-  description = "The CIDR block of public_subnet_3"
+variable "subnet_private_3_cidr" {
+  type        = string
+  description = "The CIDR block of private_subnet_3"
 }
 
-variable "public_subnet_3_az" {
-  type = string
-  description = "The Availability Zone for the subnet public_3"
+variable "subnet_private_3_az" {
+  type        = string
+  description = "The Availability Zone for the subnet private_3"
 }
 
-variable "public_subnet_3_name" {
-  type = string
-  description = "The tag name of public_subnet_3"
+variable "subnet_private_3_name" {
+  type        = string
+  description = "The tag name of private_subnet_3"
 }
-
 variable "igw_name" {
   type = string
   description = "The tag name of the Internet Gateway"
+}
+
+variable "ngw_name" {
+  type = string
+  description = "The name tag of the NAT Gateway"
 }
 
 variable "route_cidr_block" {
