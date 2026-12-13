@@ -69,9 +69,9 @@ variable "route_table_name" {
   description = "The tag name of the route table"
 }
 
-variable "alb-custom-domain" {
+variable "alb_alias" {
   type = string
-  description = "My domain name pointing to the Application Load Balancer"
+  description = "Custom domain name pointing to the Application Load Balancer"
 }
 
 variable "validation-method" {

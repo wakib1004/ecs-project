@@ -83,11 +83,11 @@ resource "aws_route_table_association" "public_subnet_3" {
 }
 
 resource "aws_route53_zone" "main" {
-  name = var.alb-custom-domain
+  name = var.alb_alias
 }
 
 resource "aws_acm_certificate" "main" {
-  domain_name       = var.alb-custom-domain
+  domain_name       = var.alb_alias
   validation_method = var.validation-method
 
   lifecycle {
