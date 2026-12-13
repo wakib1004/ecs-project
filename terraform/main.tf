@@ -54,12 +54,23 @@ resource "aws_internet_gateway" "main" {
   }
 }
 
+resource "aws_nat_gateway" "main" {
+  vpc_id = aws_vpc.main.id
+  availability_mode = "regional"
+
+  tags = {
+    Name = var.ngw_name
+  }
+
+  depends_on = [aws_internet_gateway.main]
+}
+
 resource "aws_route_table" "main" {
   vpc_id = aws_vpc.main.id
 
   route {
     cidr_block = var.route_cidr_block
-    gateway_id = aws_internet_gateway.main.id
+    gateway_id = aws_nat_gateway.main.id
   }
 
   tags = {
