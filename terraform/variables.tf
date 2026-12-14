@@ -219,7 +219,7 @@ variable "enable_execute_command" {
   description = "Whether to enable Amazon ECS Exec for the tasks within the service"
 }
 
-# locals {
-#   ecr_repository_url = aws_ecr_repository.main.repository_url
-# }
+locals {
+  ecr_repository_url = aws_ecr_repository.main.repository_url
+}
 
