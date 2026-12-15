@@ -47,78 +47,23 @@ module "acm" {
   route53_zone_id = aws_route53_zone.main.zone_id
 }
 
-resource "aws_security_group" "alb" {
-  name        = var.alb_sg_name
-  description = var.alb_sg_description
-  vpc_id      = module.networking.vpc_id
-}
+module "security" {
+  source = "./modules/security"
 
-resource "aws_security_group" "ecs_task" {
-  name        = var.ecs_task_sg_name
-  description = var.ecs_task_sg_description
-  vpc_id      = module.networking.vpc_id
-}
+  vpc_id = module.networking.vpc_id
+  alb_sg_name        = "alb_sg"
+  alb_sg_description = "Allow inbound HTTPS from anywhere and outbound HTTPS traffic to anywhere and outbound traffic to the application"
 
-resource "aws_vpc_security_group_ingress_rule" "alb_allow_https" {
-  security_group_id = aws_security_group.alb.id
-  cidr_ipv4         = var.alb_https_ingress_cidr_ipv4
-  from_port         = 443
-  ip_protocol       = "tcp"
-  to_port           = 443
-}
+  ecs_task_sg_name        = "ecs_task_sg"
+  ecs_task_sg_description = "Allow inbound traffic to the application from the alb_sg security group and allow all outbound traffic"
 
-resource "aws_vpc_security_group_egress_rule" "alb_allow_https" {
-  security_group_id = aws_security_group.alb.id
-  cidr_ipv4         = var.alb_https_egress_cidr
-  from_port         = 443
-  ip_protocol       = "tcp"
-  to_port           = 443
-}
+  alb_https_ingress_cidr_ipv4 = "0.0.0.0/0"
+  alb_https_egress_cidr       = "0.0.0.0/0"
+  container_port              = var.container_port
+  application_protocol        = "tcp"
 
-resource "aws_vpc_security_group_egress_rule" "alb_allow_application_traffic" {
-  security_group_id            = aws_security_group.alb.id
-  referenced_security_group_id = aws_security_group.ecs_task.id
-  from_port                    = var.container_port
-  ip_protocol                  = var.application_protocol
-  to_port                      = var.container_port
-}
-
-resource "aws_security_group" "efs" {
-  name        = var.efs_sg_name
-  description = var.efs_sg_description
-  vpc_id      = module.networking.vpc_id
-}
-
-resource "aws_vpc_security_group_ingress_rule" "efs_allow_ecs_task" {
-  security_group_id            = aws_security_group.efs.id
-  referenced_security_group_id = aws_security_group.ecs_task.id
-  from_port                    = 2049
-  ip_protocol                  = "tcp"
-  to_port                      = 2049
-}
-
-resource "aws_vpc_security_group_ingress_rule" "ecs_task_allow_alb" {
-  security_group_id            = aws_security_group.ecs_task.id
-  referenced_security_group_id = aws_security_group.alb.id
-  from_port                    = var.container_port
-  ip_protocol                  = "tcp"
-  to_port                      = var.container_port
-}
-
-resource "aws_vpc_security_group_egress_rule" "ecs_task_allow_https" {
-  security_group_id = aws_security_group.ecs_task.id
-  cidr_ipv4         = "0.0.0.0/0"
-  from_port         = 443
-  ip_protocol       = "tcp"
-  to_port           = 443
-}
-
-resource "aws_vpc_security_group_egress_rule" "ecs_task_allow_NFS" {
-  security_group_id            = aws_security_group.ecs_task.id
-  referenced_security_group_id = aws_security_group.efs.id
-  from_port                    = 2049
-  ip_protocol                  = "tcp"
-  to_port                      = 2049
+  efs_sg_name        = "efs_sg"
+  efs_sg_description = "Allow inbound NFS traffic from the ECS tasks"
 }
 
 resource "aws_lb_target_group" "main" {
@@ -138,7 +83,7 @@ resource "aws_lb" "main" {
   name               = var.alb_name
   internal           = false
   load_balancer_type = "application"
-  security_groups    = [aws_security_group.alb.id]
+  security_groups    = [module.security.alb_sg_id]
   subnets            = [module.networking.private_1_subnet_id, module.networking.private_2_subnet_id, module.networking.private_3_subnet_id]
 }
 
@@ -147,7 +92,7 @@ resource "aws_lb_listener" "main" {
   port              = "443"
   protocol          = "HTTPS"
   ssl_policy        = var.ssl_policy
-  certificate_arn   = aws_acm_certificate_validation.main.certificate_arn
+  certificate_arn   = module.acm.acm_certificate_validation_arn
 
   default_action {
     type             = "forward"
@@ -192,19 +137,19 @@ resource "aws_efs_file_system" "main" {
 resource "aws_efs_mount_target" "private_1" {
   file_system_id  = aws_efs_file_system.main.id
   subnet_id       = module.networking.private_1_subnet_id
-  security_groups = [aws_security_group.efs.id]
+  security_groups = [module.security.efs_sg_id]
 }
 
 resource "aws_efs_mount_target" "private_2" {
   file_system_id  = aws_efs_file_system.main.id
   subnet_id       = module.networking.private_2_subnet_id
-  security_groups = [aws_security_group.efs.id]
+  security_groups = [module.security.efs_sg_id]
 }
 
 resource "aws_efs_mount_target" "private_3" {
   file_system_id  = aws_efs_file_system.main.id
   subnet_id       = module.networking.private_3_subnet_id
-  security_groups = [aws_security_group.efs.id]
+  security_groups = [module.security.efs_sg_id]
 }
 
 resource "aws_efs_access_point" "files" {
@@ -365,28 +310,28 @@ resource "aws_ecs_task_definition" "main" {
 
 }
 
-resource "aws_ecs_cluster" "main" {
-  name = var.ecs_cluster_name
-}
+# resource "aws_ecs_cluster" "main" {
+#   name = var.ecs_cluster_name
+# }
 
-resource "aws_ecs_service" "main" {
-  name            = var.ecs_service_name
-  cluster         = aws_ecs_cluster.main.id
-  task_definition = aws_ecs_task_definition.main.arn
-  launch_type = var.launch_type
-  platform_version = var.platform_version
-  desired_count   = var.desired_count
-  enable_execute_command = var.enable_execute_command
+# resource "aws_ecs_service" "main" {
+#   name            = var.ecs_service_name
+#   cluster         = aws_ecs_cluster.main.id
+#   task_definition = aws_ecs_task_definition.main.arn
+#   launch_type = var.launch_type
+#   platform_version = var.platform_version
+#   desired_count   = var.desired_count
+#   enable_execute_command = var.enable_execute_command
 
-  load_balancer {
-    target_group_arn = aws_lb_target_group.main.arn
-    container_name   = var.container_name
-    container_port   = var.container_port
-  }
+#   load_balancer {
+#     target_group_arn = aws_lb_target_group.main.arn
+#     container_name   = var.container_name
+#     container_port   = var.container_port
+#   }
 
-  network_configuration {
-    subnets = [module.networking.private_1_subnet_id, module.networking.private_2_subnet_id, module.networking.private_3_subnet_id]
-    security_groups = [aws_security_group.ecs_task.id]
-    assign_public_ip = true
-  }
-}
+#   network_configuration {
+#     subnets = [module.networking.private_1_subnet_id, module.networking.private_2_subnet_id, module.networking.private_3_subnet_id]
+#     security_groups = [module.security.ecs_task_sg_id]
+#     assign_public_ip = true
+#   }
+# }
