@@ -286,28 +286,28 @@ resource "aws_ecs_task_definition" "main" {
 
 }
 
-# resource "aws_ecs_cluster" "main" {
-#   name = var.ecs_cluster_name
-# }
+resource "aws_ecs_cluster" "main" {
+  name = var.ecs_cluster_name
+}
 
-# resource "aws_ecs_service" "main" {
-#   name            = var.ecs_service_name
-#   cluster         = aws_ecs_cluster.main.id
-#   task_definition = aws_ecs_task_definition.main.arn
-#   launch_type = var.launch_type
-#   platform_version = var.platform_version
-#   desired_count   = var.desired_count
-#   enable_execute_command = var.enable_execute_command
+resource "aws_ecs_service" "main" {
+  name            = var.ecs_service_name
+  cluster         = aws_ecs_cluster.main.id
+  task_definition = aws_ecs_task_definition.main.arn
+  launch_type = var.launch_type
+  platform_version = var.platform_version
+  desired_count   = var.desired_count
+  enable_execute_command = var.enable_execute_command
 
-#   load_balancer {
-#     target_group_arn = module.load-balancing.target_group_arn
-#     container_name   = var.container_name
-#     container_port   = var.container_port
-#   }
+  load_balancer {
+    target_group_arn = module.load-balancing.target_group_arn
+    container_name   = var.container_name
+    container_port   = var.container_port
+  }
 
-#   network_configuration {
-#     subnets = [module.networking.private_1_subnet_id, module.networking.private_2_subnet_id, module.networking.private_3_subnet_id]
-#     security_groups = [module.security.ecs_task_sg_id]
-#     assign_public_ip = true
-#   }
-# }
+  network_configuration {
+    subnets = [module.networking.private_1_subnet_id, module.networking.private_2_subnet_id, module.networking.private_3_subnet_id]
+    security_groups = [module.security.ecs_task_sg_id]
+    assign_public_ip = true
+  }
+}
