@@ -19,26 +19,6 @@ variable "application_protocol" {
   description = "Protocol used for application traffic"
 }
 
-variable "target_group_name" {
-  type = string
-  description = "Name of the target group"
-}
-
-variable "health_check_path" {
-  type = string
-  description = "Destination for the health check request"
-}
-
-variable "alb_name" {
-  type        = string
-  description = "Name of the Application Load Balancer."
-}
-
-variable "ssl_policy" {
-  type        = string
-  description = "SSL policy used by the HTTPS listener."
-}
-
 variable "evaluate_target_health" {
   type = bool
   description = "Wether Route 53 should determine whether to respond to DNS queries using this resource record set by checking the health of the resource record set."

@@ -66,38 +66,14 @@ module "security" {
   efs_sg_description = "Allow inbound NFS traffic from the ECS tasks"
 }
 
-resource "aws_lb_target_group" "main" {
-  name        = var.target_group_name
-  port        = var.container_port
-  protocol    = "HTTP"
-  target_type = "ip"
-  vpc_id      = module.networking.vpc_id
-
-  health_check {
-    path = var.health_check_path
-    protocol = "HTTP"
-  }
-}
-
-resource "aws_lb" "main" {
-  name               = var.alb_name
-  internal           = false
-  load_balancer_type = "application"
+module "load-balancing" {
+  source = "./modules/load-balancing"
+ 
+  vpc_id = module.networking.vpc_id
+  target_group_port = var.container_port
   security_groups    = [module.security.alb_sg_id]
   subnets            = [module.networking.private_1_subnet_id, module.networking.private_2_subnet_id, module.networking.private_3_subnet_id]
-}
-
-resource "aws_lb_listener" "main" {
-  load_balancer_arn = aws_lb.main.arn
-  port              = "443"
-  protocol          = "HTTPS"
-  ssl_policy        = var.ssl_policy
-  certificate_arn   = module.acm.acm_certificate_validation_arn
-
-  default_action {
-    type             = "forward"
-    target_group_arn = aws_lb_target_group.main.arn
-  }
+  acm_certificate_validation_arn = module.acm.acm_certificate_validation_arn
 }
 
 resource "aws_route53_record" "alb_alias" {
@@ -106,8 +82,8 @@ resource "aws_route53_record" "alb_alias" {
   type    = "A"
 
   alias {
-    name                   = aws_lb.main.dns_name
-    zone_id                = aws_lb.main.zone_id
+    name                   = module.load-balancing.alb_dns_name
+    zone_id                = module.load-balancing.alb_zone_id
     evaluate_target_health = var.evaluate_target_health
   }
 }
@@ -324,7 +300,7 @@ resource "aws_ecs_task_definition" "main" {
 #   enable_execute_command = var.enable_execute_command
 
 #   load_balancer {
-#     target_group_arn = aws_lb_target_group.main.arn
+#     target_group_arn = module.load-balancing.target_group_arn
 #     container_name   = var.container_name
 #     container_port   = var.container_port
 #   }
