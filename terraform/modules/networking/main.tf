@@ -57,17 +57,8 @@ resource "aws_route_table" "main" {
   }
 }
 
-resource "aws_route_table_association" "private_subnet_1" {
-  subnet_id      = aws_subnet.private_1.id
-  route_table_id = aws_route_table.main.id
-}
-
-resource "aws_route_table_association" "private_subnet_2" {
-  subnet_id      = aws_subnet.private_2.id
-  route_table_id = aws_route_table.main.id
-}
-
-resource "aws_route_table_association" "private_subnet_3" {
-  subnet_id      = aws_subnet.private_3.id
-  route_table_id = aws_route_table.main.id
+resource "aws_route_table_association" "private_subnets" {
+ count = length(local.private_subnet_cidrs)
+ subnet_id      = element(aws_subnet.private_subnets[*].id, count.index)
+ route_table_id = aws_route_table.main.id
 }
