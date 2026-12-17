@@ -3,34 +3,15 @@ resource "aws_vpc" "main" {
   enable_dns_hostnames = true
 }
 
-resource "aws_subnet" "private_1" {
-  vpc_id     = aws_vpc.main.id
-  cidr_block = var.subnet_private_1_cidr
-  availability_zone = var.subnet_private_1_az
-
-  tags = {
-    Name = var.subnet_private_1_name
-  }
-}
-
-resource "aws_subnet" "private_2" {
-  vpc_id     = aws_vpc.main.id
-  cidr_block = var.subnet_private_2_cidr
-  availability_zone = var.subnet_private_2_az
-
-  tags = {
-    Name = var.subnet_private_2_name
-  }
-}
-
-resource "aws_subnet" "private_3" {
-  vpc_id     = aws_vpc.main.id
-  cidr_block = var.subnet_private_3_cidr
-  availability_zone = var.subnet_private_3_az
-
-  tags = {
-    Name = var.subnet_private_3_name
-  }
+resource "aws_subnet" "private_subnets" {
+ count             = length(local.private_subnet_cidrs)
+ vpc_id            = aws_vpc.main.id
+ cidr_block        = element(local.private_subnet_cidrs, count.index)
+ availability_zone = element(local.azs, count.index)
+ 
+ tags = {
+   Name = "private-subnet-${count.index + 1}"
+ }
 }
 
 resource "aws_internet_gateway" "main" {

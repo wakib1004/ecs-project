@@ -15,23 +15,8 @@ module "networking" {
   source = "./modules/networking"
 
   vpc_cidr = "10.0.0.0/22"
-
-  subnet_private_1_cidr = "10.0.0.0/24"
-  subnet_private_1_az   = "eu-north-1a"
-  subnet_private_1_name = "private_subnet_1"
-
-  subnet_private_2_cidr = "10.0.1.0/24"
-  subnet_private_2_az   = "eu-north-1b"
-  subnet_private_2_name = "private_subnet_2"
-
-  subnet_private_3_cidr = "10.0.2.0/24"
-  subnet_private_3_az   = "eu-north-1c"
-  subnet_private_3_name = "private_subnet_3"
-
   igw_name = "vikunja-igw"
-
   ngw_name = "vikunja-ngw"
-
   route_cidr_block = "0.0.0.0/0"
   route_table_name = "vikunja-rt"
 }
