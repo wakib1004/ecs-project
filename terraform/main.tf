@@ -242,7 +242,7 @@ resource "aws_ecs_service" "main" {
   }
 
   network_configuration {
-    subnets = [module.networking.private_1_subnet_id, module.networking.private_2_subnet_id, module.networking.private_3_subnet_id]
+    subnets = module.networking.private_subnets_ids
     security_groups = [module.security.ecs_task_sg_id]
     assign_public_ip = true
   }
