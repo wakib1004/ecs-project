@@ -4,23 +4,13 @@ resource "aws_efs_file_system" "main" {
   }
 }
 
-resource "aws_efs_mount_target" "private_1" {
+resource "aws_efs_mount_target" "targets" {
+  count = 3
   file_system_id  = aws_efs_file_system.main.id
-  subnet_id       = var.private_1_subnet_id
+  subnet_id      = element(var.private_subnet_ids, count.index)
   security_groups = [var.efs_sg_id]
 }
 
-resource "aws_efs_mount_target" "private_2" {
-  file_system_id  = aws_efs_file_system.main.id
-  subnet_id       = var.private_2_subnet_id
-  security_groups = [var.efs_sg_id]
-}
-
-resource "aws_efs_mount_target" "private_3" {
-  file_system_id  = aws_efs_file_system.main.id
-  subnet_id       = var.private_3_subnet_id
-  security_groups = [var.efs_sg_id]
-}
 
 resource "aws_efs_access_point" "files" {
   file_system_id = aws_efs_file_system.main.id

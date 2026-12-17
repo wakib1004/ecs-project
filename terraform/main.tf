@@ -92,11 +92,8 @@ resource "aws_ecr_registry_scanning_configuration" "main" {
 module "efs" {
   source = "./modules/efs"
 
-  private_1_subnet_id = module.networking.private_1_subnet_id
   efs_sg_id = [module.security.efs_sg_id]
-  private_2_subnet_id = module.networking.private_2_subnet_id
-  private_3_subnet_id = module.networking.private_3_subnet_id
-
+  private_subnet_ids = module.networking.private_subnets_ids
   nonroot_user_gid = 65532
   nonroot_user_uid = 65532
 }
