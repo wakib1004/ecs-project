@@ -17,3 +17,8 @@ output "private_3_subnet_id" {
   description = "ID of private_3 subnet"
   value = aws_subnet.private_3.id
 }
+
+output "public_subnet_ids" {
+  description = "IDs of the public subnets"
+  value = aws_subnet.public_subnets[*].id
+}

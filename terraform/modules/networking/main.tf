@@ -3,6 +3,17 @@ resource "aws_vpc" "main" {
   enable_dns_hostnames = true
 }
 
+resource "aws_subnet" "public_subnets" {
+ count             = length(local.public_subnet_cidrs)
+ vpc_id            = aws_vpc.main.id
+ cidr_block        = element(local.public_subnet_cidrs, count.index)
+ availability_zone = element(local.azs, count.index)
+ 
+ tags = {
+   Name = "public-subnet-${count.index + 1}"
+ }
+}
+
 resource "aws_subnet" "private_subnets" {
  count             = length(local.private_subnet_cidrs)
  vpc_id            = aws_vpc.main.id

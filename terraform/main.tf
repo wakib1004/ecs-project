@@ -57,7 +57,7 @@ module "load-balancing" {
   vpc_id = module.networking.vpc_id
   target_group_port = var.container_port
   security_groups    = [module.security.alb_sg_id]
-  subnets            = [module.networking.private_1_subnet_id, module.networking.private_2_subnet_id, module.networking.private_3_subnet_id]
+  subnets            = module.networking.public_subnet_ids
   acm_certificate_validation_arn = module.acm.acm_certificate_validation_arn
 }
 
