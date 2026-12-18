@@ -1,11 +1,11 @@
 variable "region" {
-    type = string
-    description = "The region the AWS Provider is configured with"
-    default = "eu-north-1"
+  type        = string
+  description = "The region the AWS Provider is configured with"
+  default     = "eu-north-1"
 }
 
 variable "alb_alias" {
-  type = string
+  type        = string
   description = "Alias pointing to the Application Load Balancer"
 }
 
@@ -20,7 +20,7 @@ variable "application_protocol" {
 }
 
 variable "evaluate_target_health" {
-  type = bool
+  type        = bool
   description = "Wether Route 53 should determine whether to respond to DNS queries using this resource record set by checking the health of the resource record set."
 }
 
@@ -37,31 +37,6 @@ variable "scan_type" {
 variable "scan_frequency" {
   type        = string
   description = "Frequency of ECR image scanning."
-}
-
-variable "efs_name" {
-  type        = string
-  description = "Name tag assigned to the EFS filesystem."
-}
-
-variable "efs_files_root_path" {
-  type        = string
-  description = "Root directory for the EFS files access point."
-}
-
-variable "efs_db_root_path" {
-  type        = string
-  description = "Root directory for the EFS database access point."
-}
-
-variable "nonroot_user_gid" {
-  type        = number
-  description = "Group ID for the non-root container user."
-}
-
-variable "nonroot_user_uid" {
-  type        = number
-  description = "User ID for the non-root container user."
 }
 
 variable "task_role_policy_name" {
@@ -125,32 +100,32 @@ variable "container_database_path" {
 }
 
 variable "ecs_cluster_name" {
-  type = string
+  type        = string
   description = "Name of the ECS cluster"
 }
 
 variable "ecs_service_name" {
-  type = string
+  type        = string
   description = "Name of the ECS service"
 }
 
 variable "launch_type" {
-  type = string
+  type        = string
   description = "Launch type on which to run the service"
 }
 
 variable "platform_version" {
-  type = string
+  type        = string
   description = "Platform version on which to run the service"
 }
 
 variable "desired_count" {
-  type = number
+  type        = number
   description = "Number of instances of the task definition to place and keep running"
 }
 
 variable "enable_execute_command" {
-  type = bool
+  type        = bool
   description = "Whether to enable Amazon ECS Exec for the tasks within the service"
 }
 
