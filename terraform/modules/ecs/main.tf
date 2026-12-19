@@ -90,9 +90,6 @@ resource "aws_ecs_task_definition" "main" {
       image                  = "${var.ecr_repository_url}:${var.image_tag}"
       essential              = true
       readonlyRootFilesystem = true
-      environment = [
-        { name = "VIKUNJA_SERVICE_JWTSECRET", value = "some-long-random-string" },
-      ]
       portMappings = [
         {
           containerPort = var.container_port
