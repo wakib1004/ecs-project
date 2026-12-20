@@ -59,7 +59,15 @@ resource "aws_security_group" "database" {
 resource "aws_vpc_security_group_ingress_rule" "database_allow_ecs_task" {
   security_group_id            = aws_security_group.database.id
   referenced_security_group_id = aws_security_group.ecs_task.id
-  from_port                    = 5432
+  from_port                    = local.database_port
   ip_protocol                  = "tcp"
-  to_port                      = 5432
+  to_port                      = local.database_port
+}
+
+resource "aws_vpc_security_group_egress_rule" "ecs_task_allow_database" {
+  security_group_id = aws_security_group.ecs_task.id
+  referenced_security_group_id = aws_security_group.database.id
+  from_port         = local.database_port
+  ip_protocol       = "tcp"
+  to_port           = local.database_port
 }

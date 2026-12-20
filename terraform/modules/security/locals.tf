@@ -1,0 +1,3 @@
+locals {
+  database_port = 5432
+}
