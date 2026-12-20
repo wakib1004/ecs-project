@@ -1,23 +1,3 @@
-variable "efs_file_system_arn" {
-  type        = string
-  description = "ARN of the EFS file system"
-}
-
-variable "efs_file_system_id" {
-  type        = string
-  description = "ID of the EFS file system"
-}
-
-variable "efs_access_point_files_id" {
-  type        = string
-  description = "ID of the EFS access point named files"
-}
-
-variable "efs_access_point_db_id" {
-  type        = string
-  description = "ID of the EFS access point named db"
-}
-
 variable "ecr_repository_url" {
   type        = string
   description = "URL of the ECR repository"

@@ -46,9 +46,6 @@ module "security" {
   alb_https_egress_cidr       = "0.0.0.0/0"
   container_port              = var.container_port
   application_protocol        = "tcp"
-
-  efs_sg_name        = "efs_sg"
-  efs_sg_description = "Allow inbound NFS traffic from the ECS tasks"
 }
 
 module "load-balancing" {
@@ -89,17 +86,13 @@ resource "aws_ecr_registry_scanning_configuration" "main" {
   }
 }
 
-# module "ecs" {
-#   source = "./modules/ecs"
+module "ecs" {
+  source = "./modules/ecs"
 
-#   efs_file_system_arn       = module.efs.efs_file_system_arn
-#   efs_file_system_id        = module.efs.efs_file_system_id
-#   efs_access_point_files_id = module.efs.efs_access_point_files_id
-#   efs_access_point_db_id    = module.efs.efs_access_point_db_id
-#   ecr_repository_url        = aws_ecr_repository.main.repository_url
-#   image_tag                 = "latest"
-#   container_port            = var.container_port
-#   target_group_arn          = module.load-balancing.target_group_arn
-#   private_subnet_ids        = module.networking.private_subnets_ids
-#   ecs_task_sg_id            = module.security.ecs_task_sg_id
-# }
+  ecr_repository_url        = aws_ecr_repository.main.repository_url
+  image_tag                 = "latest"
+  container_port            = var.container_port
+  target_group_arn          = module.load-balancing.target_group_arn
+  private_subnet_ids        = module.networking.private_subnets_ids
+  ecs_task_sg_id            = module.security.ecs_task_sg_id
+}

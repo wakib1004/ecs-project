@@ -1,20 +1,3 @@
-resource "aws_iam_policy" "main" {
-  name = "task_role_policy"
-  policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [
-      {
-        Action = [
-          "elasticfilesystem:ClientMount",
-          "elasticfilesystem:ClientWrite"
-        ]
-        Effect   = "Allow"
-        Resource = var.efs_file_system_arn
-      },
-    ]
-  })
-}
-
 data "aws_iam_policy_document" "ecs_task_trust" {
   statement {
     effect = "Allow"
@@ -58,38 +41,13 @@ resource "aws_ecs_task_definition" "main" {
   task_role_arn      = aws_iam_role.task.arn
   execution_role_arn = aws_iam_role.task_execution.arn
 
-  volume {
-    name = local.files_volume_name
-
-    efs_volume_configuration {
-      file_system_id     = var.efs_file_system_id
-      transit_encryption = "ENABLED"
-      authorization_config {
-        access_point_id = var.efs_access_point_files_id
-        iam             = "ENABLED"
-      }
-    }
-  }
-
-  volume {
-    name = local.db_volume_name
-
-    efs_volume_configuration {
-      file_system_id     = var.efs_file_system_id
-      transit_encryption = "ENABLED"
-      authorization_config {
-        access_point_id = var.efs_access_point_db_id
-        iam             = "ENABLED"
-      }
-    }
-  }
-
   container_definitions = jsonencode([
     {
       name                   = local.container_name
       image                  = "${var.ecr_repository_url}:${var.image_tag}"
       essential              = true
       readonlyRootFilesystem = true
+      
       portMappings = [
         {
           containerPort = var.container_port
@@ -98,18 +56,6 @@ resource "aws_ecs_task_definition" "main" {
         }
       ]
       appProtocol = "HTTP"
-
-      mountPoints = [
-        {
-          sourceVolume  = local.files_volume_name
-          containerPath = "/app/files"
-        },
-        {
-          sourceVolume  = local.db_volume_name
-          containerPath = "/db"
-        }
-      ]
-
     }
   ])
 
@@ -128,7 +74,7 @@ resource "aws_ecs_service" "main" {
   cluster                = aws_ecs_cluster.main.id
   task_definition        = aws_ecs_task_definition.main.arn
   launch_type            = "FARGATE"
-  desired_count          = 3
+  desired_count          = 1
   enable_execute_command = true
 
   load_balancer {
