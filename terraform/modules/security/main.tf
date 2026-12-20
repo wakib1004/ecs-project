@@ -49,3 +49,17 @@ resource "aws_vpc_security_group_egress_rule" "ecs_task_allow_https" {
   ip_protocol       = "tcp"
   to_port           = 443
 }
+
+resource "aws_security_group" "database" {
+  name        = "db_sg"
+  description = "Allow Inbound traffic on port 5432 from resources associated with the ecs_task security group"
+  vpc_id      = var.vpc_id
+}
+
+resource "aws_vpc_security_group_ingress_rule" "database_allow_ecs_task" {
+  security_group_id            = aws_security_group.database.id
+  referenced_security_group_id = aws_security_group.ecs_task.id
+  from_port                    = 5432
+  ip_protocol                  = "tcp"
+  to_port                      = 5432
+}
