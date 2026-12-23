@@ -10,5 +10,5 @@ output "ecs_task_sg_id" {
 
 output "database_sg_id" {
   description = "Security group for the database"
-  value = aws_security_group.database
+  value       = aws_security_group.database.id
 }
