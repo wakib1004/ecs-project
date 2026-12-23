@@ -34,7 +34,7 @@ WORKDIR /app
 COPY . .
 
 RUN mage build \
-    && mkdir files db \
+    && mkdir files \
     && wget  -P /app "https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem"
 
 # Stage 2: Runtime stage
@@ -45,11 +45,9 @@ WORKDIR /app
 
 COPY --chown=nonroot:nonroot --from=builder /app/MyApp ./
 COPY --chown=nonroot:nonroot --from=builder /app/files /app/files
-COPY --chown=nonroot:nonroot --from=builder /app/db /db
 COPY --chown=nonroot:nonroot --from=builder /app/global-bundle.pem /app/global-bundle.pem
 
 ENV VIKUNJA_SERVICE_PUBLICURL="http://localhost:3456"
-ENV VIKUNJA_DATABASE_PATH="/db/vikunja.db"
 
 USER nonroot
 
