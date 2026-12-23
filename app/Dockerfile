@@ -47,7 +47,7 @@ COPY --chown=nonroot:nonroot --from=builder /app/MyApp ./
 COPY --chown=nonroot:nonroot --from=builder /app/files /app/files
 COPY --chown=nonroot:nonroot --from=builder /app/global-bundle.pem /app/global-bundle.pem
 
-ENV VIKUNJA_SERVICE_PUBLICURL="http://localhost:3456"
+ENV VIKUNJA_SERVICE_PUBLICURL="https://tm.wakib.co.uk"
 
 USER nonroot
 
