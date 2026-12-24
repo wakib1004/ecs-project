@@ -105,3 +105,26 @@ resource "aws_db_subnet_group" "main" {
     Name = "db-subnet-group"
   }
 }
+
+resource "aws_db_instance" "main" {
+  allocated_storage    = 20
+  db_name              = "vikunjaDB"
+  engine               = "postgres"
+  engine_version       = "18"
+  instance_class       = "db.t4g.micro"
+  username             = "vikunja"
+  manage_master_user_password = true
+  vpc_security_group_ids = [module.security.database_sg_id]
+  db_subnet_group_name = aws_db_subnet_group.main.name
+  multi_az = true
+  storage_type               = "gp3"
+  database_insights_mode = "standard"
+  performance_insights_enabled = true
+  enabled_cloudwatch_logs_exports = ["postgresql", "upgrade"]
+  storage_encrypted = true
+  backup_retention_period = 1
+  skip_final_snapshot  = true
+}
+
+
+
