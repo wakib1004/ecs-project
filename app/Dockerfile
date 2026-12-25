@@ -9,10 +9,10 @@ RUN apt-get update \
     wget \
     && curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh | bash \
     && \. "$HOME/.nvm/nvm.sh" \
-    && nvm install 26 \
+    && nvm install 26.13.1 \
     && wget -qO- https://get.pnpm.io/install.sh | ENV="$HOME/.shrc" SHELL="$(which sh)" sh - \
     && go install github.com/magefile/mage@v1.17.2 \
-    && mage -init 
+    && mage -init
 
 ENV NODE_HOME="/root/.nvm/versions/node/v26.13.1"
 ENV PNPM_HOME="/root/.local/share/pnpm"
@@ -35,7 +35,7 @@ COPY . .
 
 RUN mage build \
     && mkdir files \
-    && wget  -P /app "https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem"
+    && wget -P /app "https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem"
 
 # Stage 2: Runtime stage
 
@@ -46,8 +46,6 @@ WORKDIR /app
 COPY --chown=nonroot:nonroot --from=builder /app/MyApp ./
 COPY --chown=nonroot:nonroot --from=builder /app/files /app/files
 COPY --chown=nonroot:nonroot --from=builder /app/global-bundle.pem /app/global-bundle.pem
-
-ENV VIKUNJA_SERVICE_PUBLICURL="https://tm.wakib.co.uk"
 
 USER nonroot
 

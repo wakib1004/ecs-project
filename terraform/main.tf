@@ -86,17 +86,6 @@ resource "aws_ecr_registry_scanning_configuration" "main" {
   }
 }
 
-module "ecs" {
-  source = "./modules/ecs"
-
-  ecr_repository_url = aws_ecr_repository.main.repository_url
-  image_tag          = "latest"
-  container_port     = var.container_port
-  target_group_arn   = module.load-balancing.target_group_arn
-  private_subnet_ids = module.networking.private_subnets_ids
-  ecs_task_sg_id     = module.security.ecs_task_sg_id
-}
-
 resource "aws_db_subnet_group" "main" {
   name       = "db-subnet-group"
   subnet_ids = module.networking.private_subnets_ids
@@ -126,5 +115,19 @@ resource "aws_db_instance" "main" {
   skip_final_snapshot  = true
 }
 
+data "aws_secretsmanager_secret_version" "main" {
+  secret_id = aws_db_instance.main.master_user_secret[0].secret_arn
+}
 
+module "ecs" {
+  source = "./modules/ecs"
 
+  ecr_repository_url = aws_ecr_repository.main.repository_url
+  image_tag          = "latest"
+  container_port     = var.container_port
+  target_group_arn   = module.load-balancing.target_group_arn
+  private_subnet_ids = module.networking.private_subnets_ids
+  ecs_task_sg_id     = module.security.ecs_task_sg_id
+  db_password = jsondecode(data.aws_secretsmanager_secret_version.main.secret_string)["password"]
+  db_hostname = aws_db_instance.main.address
+}
